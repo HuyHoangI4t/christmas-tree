@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cây Thông Noel ASCII 3D Siêu Chi Tiết</title>
+  <title>Cây Thông Noel ASCII 3D</title>
   <style>
     * {
       box-sizing: border-box;
@@ -196,28 +196,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Thanh điều khiển nổi gọn gàng sát đáy màn hình */
-    #controlsDock {
-      position: fixed;
-      left: 50%;
-      bottom: 12px;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      max-width: calc(100vw - 16px);
-      padding: 7px 10px;
-      border-radius: 16px;
-      background: rgba(8, 12, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
     .ctrl-btn {
       appearance: none;
       border: 1px solid rgba(148, 163, 184, 0.24);
@@ -336,7 +314,7 @@
   <!-- Lớp 1: Hiệu ứng bầu trời đêm Giáng Sinh 100% mã ASCII TrueColor -->
   <canvas id="bgCanvas" aria-label="Nền Giáng Sinh ASCII"></canvas>
 
-  <!-- Lớp 2: Cây thông Noel 3D WebGL hậu xử lý ASCII siêu nét -->
+  <!-- Lớp 2: Cây thông Noel 3D WebGL hậu xử lý ASCII -->
   <canvas id="treeCanvas" aria-label="Cây Thông Noel ASCII 3D"></canvas>
 
   <!-- Gợi ý thao tác trên máy tính -->
@@ -434,10 +412,10 @@
       // Thang ký tự độ sáng cho công cụ Raster-to-ASCII (Mặt Trăng, Ông già Noel, Tuần lộc)
       const RASTER_RAMP = ' .,:;-~=+*oO0Q8#@';
 
-      // Cố định duy nhất độ phân giải Siêu nét mặc định
+      // Độ phân giải lưới ASCII mặc định
       const SUPER_SHARP_GRID = { cellDesktop: 6.0, cellMobile: 4.8, maxCols: 340 };
 
-      // 5 chế độ đèn LED 3D trên cây thông (mặc định Trắng ấm bokeh như ảnh mẫu)
+      // 5 chế độ đèn LED 3D trên cây thông (mặc định Trắng ấm bokeh)
       const LIGHT_MODES = [
         { name: 'Trắng ấm',  id: 0 },
         { name: 'Nhấp nháy', id: 1 },
@@ -910,7 +888,6 @@
 
       function createSantaTeamSprites(reindeerCount) {
         const frames = [];
-        // Tăng kích thước khung vẽ và mật độ lưới ASCII gấp 3 lần để cỗ xe và tuần lộc sắc nét từng đường viền
         const totalW = reindeerCount === 4 ? 920 : 620;
         const totalH = 210;
         const cols = reindeerCount === 4 ? 144 : 96;
@@ -937,7 +914,6 @@
           ctx.lineWidth = 3;
           ctx.stroke();
 
-          // Các hộp quà nhiều màu nhô lên từ bao tải
           ctx.fillStyle = '#22c55e';
           ctx.fillRect(sleighX + 16, baseY - 94, 20, 20);
           ctx.fillStyle = '#facc15';
@@ -957,19 +933,16 @@
           // 2. Ông già Noel ngồi trên ghế lái
           const sx = sleighX + 94;
           const sy = baseY - 56;
-          // Thân áo đỏ & viền lông trắng
           ctx.fillStyle = '#dc2626';
           ctx.beginPath();
           ctx.ellipse(sx, sy - 8, 22, 26, 0.06, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = '#f8fafc';
           ctx.fillRect(sx + 6, sy - 30, 6, 36);
-          // Thắt lưng đen & khóa vàng
           ctx.fillStyle = '#1e293b';
           ctx.fillRect(sx - 20, sy - 5, 40, 7);
           ctx.fillStyle = '#facc15';
           ctx.fillRect(sx + 5, sy - 6, 9, 9);
-          // Khuôn mặt & râu trắng xù
           ctx.fillStyle = '#fed7aa';
           ctx.beginPath();
           ctx.arc(sx + 4, sy - 42, 12, 0, Math.PI * 2);
@@ -978,7 +951,6 @@
           ctx.beginPath();
           ctx.ellipse(sx + 9, sy - 31, 14, 14, 0.14, 0, Math.PI * 2);
           ctx.fill();
-          // Mũ đỏ đỉnh bông trắng
           ctx.fillStyle = '#ef4444';
           ctx.beginPath();
           ctx.moveTo(sx - 10, sy - 48);
@@ -991,7 +963,6 @@
           ctx.beginPath();
           ctx.arc(sx - 27, sy - 60, 6, 0, Math.PI * 2);
           ctx.fill();
-          // Cánh tay vươn cầm dây cương
           ctx.strokeStyle = '#ef4444';
           ctx.lineWidth = 9;
           ctx.beginPath();
@@ -1020,7 +991,6 @@
           ctx.lineWidth = 4.5;
           ctx.stroke();
 
-          // Đường chỉ vàng trang trí dọc hông xe
           ctx.strokeStyle = '#fde047';
           ctx.lineWidth = 2.4;
           ctx.beginPath();
@@ -1028,7 +998,6 @@
           ctx.lineTo(sleighX + 146, baseY - 25);
           ctx.stroke();
 
-          // Thanh trượt tuyết cong kép & trụ đỡ
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 5.5;
           ctx.beginPath();
@@ -1058,7 +1027,7 @@
           }
           ctx.stroke();
 
-          // 5. Đàn tuần lộc phi nước đại siêu chi tiết
+          // 5. Đàn tuần lộc phi nước đại
           for (let d = 0; d < reindeerCount; d++) {
             const dx = firstDeerX + d * deerSpacing;
             const p = phase + d * 0.95;
@@ -1066,13 +1035,11 @@
             const dy = baseY - 32 + bob;
             const isRudolph = d === reindeerCount - 1;
 
-            // Thân tuần lộc nâu ấm
             ctx.fillStyle = isRudolph ? '#b46938' : '#9c5a30';
             ctx.beginPath();
             ctx.ellipse(dx, dy, 36, 17, -0.05, 0, Math.PI * 2);
             ctx.fill();
 
-            // Bụng sáng & đuôi trắng vểnh
             ctx.fillStyle = '#e6c29f';
             ctx.beginPath();
             ctx.ellipse(dx, dy + 9, 24, 7, 0, 0, Math.PI * 2);
@@ -1082,7 +1049,6 @@
             ctx.ellipse(dx - 37, dy - 6, 7, 4.5, -0.4, 0, Math.PI * 2);
             ctx.fill();
 
-            // Cổ vươn cao thanh thoát
             ctx.strokeStyle = isRudolph ? '#b46938' : '#9c5a30';
             ctx.lineWidth = 14;
             ctx.beginPath();
@@ -1090,17 +1056,14 @@
             ctx.lineTo(dx + 38, dy - 35);
             ctx.stroke();
 
-            // Đầu & mõm
             ctx.fillStyle = isRudolph ? '#c47844' : '#ab6538';
             ctx.beginPath();
             ctx.ellipse(dx + 48, dy - 40, 17, 9.5, 0.12, 0, Math.PI * 2);
             ctx.fill();
-            // Tai
             ctx.beginPath();
             ctx.ellipse(dx + 34, dy - 47, 7, 3.5, -0.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Vòng cổ đỏ & chuông lục lạc vàng
             ctx.strokeStyle = '#ef4444';
             ctx.lineWidth = 6;
             ctx.beginPath();
@@ -1112,7 +1075,6 @@
             ctx.arc(dx + 35, dy - 8, 5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Cặp gạc phân nhánh 3 chạc rõ nét
             ctx.strokeStyle = '#f1dec4';
             ctx.lineWidth = 3.6;
             ctx.beginPath();
@@ -1125,7 +1087,6 @@
             ctx.lineTo(dx + 25, dy - 76);
             ctx.stroke();
 
-            // Mũi đỏ phát sáng của tuần lộc đầu đàn Rudolph
             if (isRudolph) {
               ctx.fillStyle = '#ff2a2a';
               ctx.beginPath();
@@ -1133,20 +1094,17 @@
               ctx.fill();
             }
 
-            // 4 chân phi nước đại rõ khớp gối & móng guốc
             const swingF = Math.sin(p) * 22;
             const swingB = Math.sin(p + Math.PI) * 22;
             ctx.strokeStyle = '#7c4320';
             ctx.lineWidth = 6.2;
             ctx.beginPath();
-            // Hai chân trước
             ctx.moveTo(dx + 22, dy + 9);
             ctx.lineTo(dx + 28 + swingF * 0.7, dy + 31);
             ctx.lineTo(dx + 38 + swingF, dy + 49);
             ctx.moveTo(dx + 16, dy + 11);
             ctx.lineTo(dx + 19 - swingF * 0.5, dy + 31);
             ctx.lineTo(dx + 13 - swingF * 0.8, dy + 49);
-            // Hai chân sau
             ctx.moveTo(dx - 24, dy + 9);
             ctx.lineTo(dx - 32 + swingB * 0.7, dy + 31);
             ctx.lineTo(dx - 42 + swingB, dy + 49);
@@ -2000,19 +1958,20 @@
           const gx = Math.cos(g.ang) * g.dist;
           const gz = Math.sin(g.ang) * g.dist;
           const baseY = snowHeightAt(g.dist) - 0.02;
-          const delay = 1.65 + idx * 0.08;
+          const delay = 1.50 + idx * 0.15;
+          const dur = 0.68;
           const anchor = [gx, baseY, gz];
           const bodyH = g.sy * 0.80;
           const lidH = g.sy * 0.24;
           const lidY = baseY + bodyH + lidH * 0.42;
 
-          mb.addBox(gx, baseY + bodyH * 0.5, gz, g.sx, bodyH, g.sz, g.rot, g.box, anchor, delay, 0.40, 4, idx * 0.7, 10);
-          mb.addBox(gx, lidY, gz, g.sx * 1.08, lidH, g.sz * 1.08, g.rot, g.box, anchor, delay + 0.03, 0.38, 4, idx * 0.7, 10);
+          mb.addBox(gx, baseY + bodyH * 0.5, gz, g.sx, bodyH, g.sz, g.rot, g.box, anchor, delay, dur, 7, idx * 0.7, 10);
+          mb.addBox(gx, lidY, gz, g.sx * 1.08, lidH, g.sz * 1.08, g.rot, g.box, anchor, delay, dur, 7, idx * 0.7, 10);
 
           const ribW = Math.min(g.sx, g.sz) * 0.20;
           const totalH = bodyH + lidH * 0.96;
-          mb.addBox(gx, baseY + totalH * 0.5 + 0.01, gz, ribW, totalH + 0.02, g.sz * 1.11, g.rot, g.rib, anchor, delay + 0.05, 0.36, 4, idx * 0.7, 15);
-          mb.addBox(gx, baseY + totalH * 0.5 + 0.01, gz, g.sx * 1.11, totalH + 0.02, ribW, g.rot, g.rib, anchor, delay + 0.05, 0.36, 4, idx * 0.7, 15);
+          mb.addBox(gx, baseY + totalH * 0.5 + 0.01, gz, ribW, totalH + 0.02, g.sz * 1.11, g.rot, g.rib, anchor, delay, dur, 7, idx * 0.7, 15);
+          mb.addBox(gx, baseY + totalH * 0.5 + 0.01, gz, g.sx * 1.11, totalH + 0.02, ribW, g.rot, g.rib, anchor, delay, dur, 7, idx * 0.7, 15);
 
           const bowY = baseY + totalH + 0.06;
           const cosR = Math.cos(g.rot), sinR = Math.sin(g.rot);
@@ -2020,9 +1979,9 @@
             const ox = side * g.sx * 0.16;
             const bx = gx + ox * cosR;
             const bz = gz + ox * sinR;
-            mb.addBox(bx, bowY, bz, g.sx * 0.24, 0.09, ribW * 0.95, g.rot + side * 0.32, g.rib, anchor, delay + 0.08, 0.34, 4, idx * 0.7, 16);
+            mb.addBox(bx, bowY, bz, g.sx * 0.24, 0.09, ribW * 0.95, g.rot + side * 0.32, g.rib, anchor, delay, dur, 7, idx * 0.7, 16);
           });
-          mb.addSphere(gx, bowY, gz, ribW * 0.52, 4, 6, g.rib, anchor, delay + 0.08, 0.34, 4, idx * 0.7, 16);
+          mb.addSphere(gx, bowY, gz, ribW * 0.52, 4, 6, g.rib, anchor, delay, dur, 7, idx * 0.7, 16);
         });
 
         const starY = TREE_Y_MAX + 0.36;
@@ -2311,9 +2270,38 @@
             'varying float vVis;',
             'void main() {',
             '  float t = clamp((uBuildTime - aMeta1.x) / max(0.05, aMeta1.y), 0.0, 1.0);',
-            '  float ease = 1.0 - pow(1.0 - t, 3.0);',
-            '  float pop = ease + sin(t * 3.1415926) * 0.08 * (1.0 - t);',
-            '  vec3 p = mix(aAnchor + vec3(0.0, -0.35, 0.0), aPos, pop);',
+            '  vec3 p;',
+            '  if (aMeta1.z > 6.5) {',
+            '    float dropY = 0.0;',
+            '    float squash = 0.0;',
+            '    if (t < 0.72) {',
+            '      float u = t / 0.72;',
+            '      dropY = 4.8 * (1.0 - u * u);',
+            '    } else if (t < 0.90) {',
+            '      float u = (t - 0.72) / 0.18;',
+            '      dropY = 0.34 * 4.0 * u * (1.0 - u);',
+            '      squash = sin(u * 3.1415926) * -0.04;',
+            '    } else {',
+            '      float u = (t - 0.90) / 0.10;',
+            '      dropY = 0.08 * 4.0 * u * (1.0 - u);',
+            '    }',
+            '    float impact = exp(-pow((t - 0.72) * 22.0, 2.0));',
+            '    squash += impact * 0.11;',
+            '    vec3 rel = aPos - aAnchor;',
+            '    rel.y *= (1.0 - squash);',
+            '    rel.xz *= (1.0 + squash * 0.5);',
+            '    float airTilt = (1.0 - smoothstep(0.0, 0.72, t)) * 0.14 * sin(aMeta1.w * 2.3 + t * 5.0);',
+            '    float ct = cos(airTilt);',
+            '    float st = sin(airTilt);',
+            '    vec2 tiltedXY = vec2(rel.x * ct - rel.y * st, rel.x * st + rel.y * ct);',
+            '    rel.x = tiltedXY.x;',
+            '    rel.y = tiltedXY.y;',
+            '    p = aAnchor + rel + vec3(0.0, dropY, 0.0);',
+            '  } else {',
+            '    float ease = 1.0 - pow(1.0 - t, 3.0);',
+            '    float pop = ease + sin(t * 3.1415926) * 0.08 * (1.0 - t);',
+            '    p = mix(aAnchor + vec3(0.0, -0.35, 0.0), aPos, pop);',
+            '  }',
             '  vWorldPos = p;',
             '  vNorm = normalize(aNorm);',
             '  vCol = aCol;',
@@ -2385,7 +2373,7 @@
             '    float light = (0.58 + 0.62 * diff1) * depthShade;',
             '    col = col * light * gleam + vec3(1.0, 0.95, 0.72) * pow(ndoth, 18.0) * 0.45;',
             '    emissive = 0.74 + uBeat * 0.14;',
-            '  } else if (vKind < 4.5) {',
+            '  } else if (vKind < 4.5 || vKind > 6.5) {',
             '    float isTinsel = step(18.0, vExtra);',
             '    float sparkle = mix(1.0, 0.88 + 0.20 * sin(uTime * 4.5 + vPhase * 2.7), isTinsel);',
             '    float light = (0.44 + 0.78 * diff1 + 0.26 * diff2) * vAO * depthShade;',
@@ -2620,7 +2608,6 @@
 
           const fovRad = 40 * (Math.PI / 180);
           const tanHalf = Math.tan(fovRad * 0.5);
-          // Tính trọn chiều cao chiếu 3D từ viền trước thảm tuyết (y = -2.38, r = 2.50) tới đỉnh sao (y = 2.88)
           const pitchAbs = Math.abs(state.pitch);
           const halfSpanY = 2.72 * Math.cos(pitchAbs) + 2.52 * Math.sin(pitchAbs) + 0.18;
           const dVert = (2.0 * halfSpanY) / (availNdcH * tanHalf);
