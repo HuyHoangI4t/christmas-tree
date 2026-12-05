@@ -47,33 +47,33 @@
       cursor: grabbing;
     }
 
-    /* Thanh nhắc bật nhạc nhỏ gọn phía trên thanh điều khiển */
+    /* Thanh nhắc bật nhạc nhỏ gọn phía trên thanh nav */
     #musicBanner {
       position: fixed;
       left: 50%;
-      bottom: 72px;
+      bottom: 62px;
       transform: translateX(-50%);
-      z-index: 25;
+      z-index: 24;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 7px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(250, 204, 21, 0.45);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(250, 204, 21, 0.16);
       color: #fef08a;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      transition: opacity 0.3s ease, transform 0.25s ease, background 0.2s ease;
+      transition: opacity 0.28s ease, transform 0.25s ease, background 0.2s ease;
       white-space: nowrap;
     }
 
     #musicBanner:hover {
-      background: rgba(30, 41, 59, 0.94);
+      background: rgba(30, 41, 59, 0.95);
       transform: translateX(-50%) translateY(-1px);
     }
 
@@ -96,40 +96,301 @@
       transition: opacity 0.28s ease;
     }
 
-    /* Thanh điều khiển nổi gọn gàng sát đáy màn hình */
-    #controlsDock {
+    /* =========================================================================
+       NAV THẢ GỌN GÀNG (COLLAPSIBLE FLOATING NAV + DROPDOWN DRAWER)
+       ========================================================================= */
+    #navWrapper {
       position: fixed;
       left: 50%;
       bottom: 12px;
       transform: translateX(-50%);
-      z-index: 20;
+      z-index: 25;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      width: max-content;
       max-width: calc(100vw - 16px);
-      padding: 7px 10px;
-      border-radius: 16px;
-      background: rgba(8, 12, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    /* Trạng thái toàn màn hình sạch: ẩn hoàn toàn thanh nút, gợi ý và thanh nhạc */
-    body.ui-hidden #controlsDock {
+    body.ui-hidden #navWrapper {
       opacity: 0;
       pointer-events: none;
-      transform: translateX(-50%) translateY(22px);
+      transform: translateX(-50%) translateY(24px);
     }
 
     body.ui-hidden #hintText,
     body.ui-hidden #musicBanner {
       opacity: 0;
       pointer-events: none;
+    }
+
+    /* Bảng menu thả nổi phía trên thanh pill */
+    #navDropdown {
+      width: min(360px, calc(100vw - 20px));
+      margin-bottom: 8px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(9, 14, 26, 0.90);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.97);
+      transform-origin: bottom center;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    }
+
+    #navDropdown.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .nav-section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: rgba(148, 163, 184, 0.82);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .nav-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(22, 31, 52, 0.85);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.1;
+      min-height: 36px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, color 0.16s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(36, 48, 74, 0.96);
+      border-color: rgba(226, 232, 240, 0.42);
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn.active-gold {
+      background: rgba(120, 82, 16, 0.56);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fef08a;
+    }
+
+    .ctrl-btn.active-pink {
+      background: rgba(112, 26, 82, 0.54);
+      border-color: rgba(244, 114, 182, 0.52);
+      color: #fbcfe8;
+    }
+
+    .ctrl-btn.active-green {
+      background: rgba(16, 98, 56, 0.60);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+
+    /* Bộ chọn bài nhạc thả xuống bên trong menu */
+    .music-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .track-select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      min-height: 36px;
+      padding: 0 26px 0 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background-color: rgba(22, 31, 52, 0.92);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .track-select:focus {
+      border-color: rgba(250, 204, 21, 0.6);
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .zoom-btn {
+      appearance: none;
+      border: none;
+      background: rgba(30, 41, 59, 0.72);
+      color: #e2e8f0;
+      height: 30px;
+      min-width: 38px;
+      padding: 0 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(71, 85, 105, 0.7);
+      color: #ffffff;
+    }
+
+    #zoomLabel {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Thanh pill chính luôn gọn 1 hàng duy nhất */
+    #navPillBar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: rgba(8, 12, 22, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      flex-shrink: 0;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(20, 28, 46, 0.88);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(36, 48, 74, 0.96);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.active-green {
+      background: rgba(16, 98, 56, 0.62);
+      border-color: rgba(74, 222, 128, 0.56);
+      color: #bbf7d0;
+    }
+
+    .pill-btn.menu-open {
+      background: rgba(120, 82, 16, 0.62);
+      border-color: rgba(250, 204, 21, 0.58);
+      color: #fef08a;
+    }
+
+    .chev {
+      display: inline-block;
+      font-size: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    .pill-btn.menu-open .chev {
+      transform: rotate(180deg);
     }
 
     /* Nút siêu nhỏ ẩn mờ ở góc dưới phải để hiện lại thanh điều khiển khi cần */
@@ -154,11 +415,11 @@
       pointer-events: none;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      transition: opacity 0.28s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      transition: opacity 0.28s ease, background 0.2s ease, color 0.2s ease;
     }
 
     body.ui-hidden #btnShowUi {
-      opacity: 0.16;
+      opacity: 0.18;
       pointer-events: auto;
     }
 
@@ -178,9 +439,9 @@
       z-index: 28;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(8, 12, 22, 0.82);
+      background: rgba(8, 12, 22, 0.86);
       border: 1px solid rgba(148, 163, 184, 0.28);
-      color: rgba(226, 232, 240, 0.92);
+      color: rgba(226, 232, 240, 0.94);
       font-size: 12px;
       font-weight: 500;
       pointer-events: none;
@@ -196,116 +457,29 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .ctrl-btn {
-      appearance: none;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(20, 28, 46, 0.82);
-      color: #e2e8f0;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1;
-      padding: 7px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease, color 0.16s ease;
-      white-space: nowrap;
-    }
-
-    .ctrl-btn:hover {
-      background: rgba(36, 48, 74, 0.95);
-      border-color: rgba(226, 232, 240, 0.42);
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.96);
-    }
-
-    .ctrl-btn.active-gold {
-      background: rgba(120, 82, 16, 0.52);
-      border-color: rgba(250, 204, 21, 0.52);
-      color: #fef08a;
-    }
-
-    .ctrl-btn.active-pink {
-      background: rgba(112, 26, 82, 0.50);
-      border-color: rgba(244, 114, 182, 0.50);
-      color: #fbcfe8;
-    }
-
-    .ctrl-btn.active-green {
-      background: rgba(16, 98, 56, 0.56);
-      border-color: rgba(74, 222, 128, 0.52);
-      color: #bbf7d0;
-    }
-
-    .ctrl-btn.active-cyan {
-      background: rgba(14, 78, 108, 0.55);
-      border-color: rgba(56, 189, 248, 0.52);
-      color: #bae6fd;
-    }
-
-    .zoom-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 2px 4px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-    }
-
-    .zoom-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .zoom-btn:hover {
-      background: rgba(148, 163, 184, 0.22);
-      color: #ffffff;
-    }
-
-    #zoomLabel {
-      min-width: 38px;
-      text-align: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #fde047;
-      font-variant-numeric: tabular-nums;
-    }
-
     @media (max-width: 780px) {
       #hintText {
         display: none;
       }
-      #controlsDock {
-        bottom: 8px;
-        padding: 6px 8px;
-        gap: 5px;
-        border-radius: 14px;
+      #navWrapper {
+        bottom: 10px;
       }
-      .ctrl-btn {
+      #navPillBar {
+        gap: 5px;
+        padding: 4px 6px;
+      }
+      .visitor-badge {
         font-size: 11px;
         padding: 6px 9px;
       }
-      #musicBanner {
-        bottom: 92px;
+      .pill-btn {
         font-size: 11.5px;
-        padding: 6px 12px;
+        padding: 7px 10px;
+      }
+      #musicBanner {
+        bottom: 58px;
+        font-size: 11.5px;
+        padding: 5px 12px;
       }
     }
   </style>
@@ -326,36 +500,82 @@
     <span>Nhấn để bật nhạc Giáng Sinh</span>
   </button>
 
-  <!-- Thanh điều khiển nổi -->
-  <div id="controlsDock" role="toolbar" aria-label="Điều khiển cảnh Giáng Sinh">
-    <button id="btnReplay" class="ctrl-btn" type="button" title="Chạy lại hiệu ứng lắp ráp cây thông">
-      <span style="color:#4ade80">↻</span><span>Phát lại</span>
-    </button>
-    <button id="btnPause" class="ctrl-btn" type="button" title="Tạm dừng / Tiếp tục chuyển động">
-      <span id="pauseIcon" style="color:#fbbf24">⏸</span><span id="pauseLabel">Tạm dừng</span>
-    </button>
-    <button id="btnLight" class="ctrl-btn active-gold" type="button" title="Đổi chế độ đèn LED trên cây thông">
-      <span id="lightLabel">✦ Đèn: Trắng ấm</span>
-    </button>
-    <button id="btnBgFx" class="ctrl-btn active-pink" type="button" title="Bật / Tắt hiệu ứng nền Giáng Sinh">
-      <span id="bgFxLabel">FX Nền: Bật</span>
-    </button>
-    <button id="btnMusic" class="ctrl-btn" type="button" title="Bật / Tắt nhạc Giáng Sinh">
-      <span id="musicLabel">♪ Nhạc</span>
-    </button>
-    <button id="btnTrack" class="ctrl-btn" type="button" title="Chuyển bản nhạc Giáng Sinh">
-      <span id="trackLabel">♪ Last Xmas</span>
-    </button>
-    <div class="zoom-group" aria-label="Phóng to thu nhỏ">
-      <button id="btnZoomOut" class="zoom-btn" type="button" title="Thu nhỏ">−</button>
-      <span id="zoomLabel">100%</span>
-      <button id="btnZoomIn" class="zoom-btn" type="button" title="Phóng to">+</button>
-      <button id="btnReset" class="zoom-btn" type="button" title="Đặt lại góc nhìn & 100%">↺</button>
+  <!-- Thanh điều hướng gọn gàng + Menu thả nổi -->
+  <nav id="navWrapper" aria-label="Điều khiển cảnh Giáng Sinh">
+    <!-- Panel thả nổi chứa toàn bộ chức năng -->
+    <div id="navDropdown" role="menu" aria-hidden="true">
+      <div>
+        <div class="nav-section-title">
+          <span>Trình diễn &amp; Màn hình</span>
+          <span id="visitorDetailLabel" style="color:#86efac;">● Trực tuyến</span>
+        </div>
+        <div class="nav-grid-3">
+          <button id="btnReplay" class="ctrl-btn" type="button" title="Chạy lại hiệu ứng lắp ráp cây thông">
+            <span style="color:#4ade80">↻</span><span>Phát lại</span>
+          </button>
+          <button id="btnPause" class="ctrl-btn" type="button" title="Tạm dừng / Tiếp tục chuyển động">
+            <span id="pauseIcon" style="color:#fbbf24">⏸</span><span id="pauseLabel">Tạm dừng</span>
+          </button>
+          <button id="btnFullscreen" class="ctrl-btn" type="button" title="Toàn màn hình và ẩn nút (Phím F)">
+            <span>⛶</span><span>Ẩn nút</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-title"><span>Hiệu ứng ánh sáng</span></div>
+        <div class="nav-grid-2">
+          <button id="btnLight" class="ctrl-btn active-gold" type="button" title="Đổi chế độ đèn LED trên cây thông">
+            <span id="lightLabel">✦ Đèn: Trắng ấm</span>
+          </button>
+          <button id="btnBgFx" class="ctrl-btn active-pink" type="button" title="Bật / Tắt hiệu ứng nền Giáng Sinh">
+            <span id="bgFxLabel">FX Nền: Bật</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-title">
+          <span>Nhạc Giáng Sinh (10 bài)</span>
+          <span id="trackCounterLabel" style="color:#fde047;">1 / 10</span>
+        </div>
+        <div class="music-row">
+          <button id="btnMusic" class="ctrl-btn" type="button" title="Bật / Tắt nhạc Giáng Sinh">
+            <span id="musicLabel">♪ Bật</span>
+          </button>
+          <select id="trackSelect" class="track-select" aria-label="Chọn bài nhạc Giáng Sinh"></select>
+          <button id="btnTrack" class="ctrl-btn" type="button" title="Chuyển sang bài tiếp theo">
+            <span>⏭</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-section-title"><span>Góc nhìn &amp; Thu phóng</span></div>
+        <div class="zoom-row" aria-label="Phóng to thu nhỏ">
+          <button id="btnZoomOut" class="zoom-btn" type="button" title="Thu nhỏ">−</button>
+          <span id="zoomLabel">100%</span>
+          <button id="btnZoomIn" class="zoom-btn" type="button" title="Phóng to">+</button>
+          <button id="btnReset" class="zoom-btn" type="button" title="Đặt lại góc nhìn & 100%">↺ Đặt lại</button>
+        </div>
+      </div>
     </div>
-    <button id="btnFullscreen" class="ctrl-btn" type="button" title="Toàn màn hình và ẩn các nút chức năng (Phím F)">
-      <span>⛶</span><span>Toàn màn hình</span>
-    </button>
-  </div>
+
+    <!-- Thanh Pill chính 1 hàng gọn đẹp -->
+    <div id="navPillBar">
+      <div class="visitor-badge" title="Số lượng người thật đã tham gia xem cây thông">
+        <span class="live-dot"></span>
+        <span id="visitorCountText">... tham gia</span>
+      </div>
+      <button id="btnQuickMusic" class="pill-btn" type="button" title="Bật / Tắt nhạc nhanh">
+        <span id="quickMusicLabel">♪ Nhạc</span>
+      </button>
+      <button id="btnToggleMenu" class="pill-btn" type="button" aria-expanded="false" aria-controls="navDropdown">
+        <span>☰ Menu</span>
+        <span class="chev">▲</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Nút ẩn mờ ở góc để khôi phục thanh điều khiển khi đang ẩn nút -->
   <button id="btnShowUi" type="button" title="Hiện lại các nút chức năng (Phím H / ESC)">
@@ -369,53 +589,19 @@
     (function () {
       'use strict';
 
-      // Lớp bảo vệ thao tác xem mã nguồn nhanh khi deploy public (giữ nguyên phím F, H, ESC)
-      document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-      }, false);
-
-      document.addEventListener('keydown', function (e) {
-        const key = (e.key || '').toUpperCase();
-        const ctrlOrMeta = e.ctrlKey || e.metaKey;
-        if (
-          key === 'F12' ||
-          (ctrlOrMeta && e.shiftKey && (key === 'I' || key === 'J' || key === 'C' || key === 'K')) ||
-          (ctrlOrMeta && (key === 'U' || key === 'S'))
-        ) {
-          e.preventDefault();
-          e.stopPropagation();
-          return false;
-        }
-      }, true);
-
-      // Bộ nạp giải mã chuỗi mã nguồn đóng gói trong bộ nhớ (XOR + UTF-8 Base64)
-      function _0x9f2a(b64, k) {
-        const raw = atob(b64);
-        const bytes = new Uint8Array(raw.length);
-        for (let i = 0; i < raw.length; i++) {
-          bytes[i] = raw.charCodeAt(i) ^ k.charCodeAt(i % k.length);
-        }
-        return new TextDecoder('utf-8').decode(bytes);
-      }
-
-      // Khối mã ứng dụng được đóng gói gọn để ẩn khỏi trang View Source thông thường
-      const _0xPayload = (function () {
-        const src = `
       const bgCanvas = document.getElementById('bgCanvas');
       const bgCtx = bgCanvas.getContext('2d');
       const treeCanvas = document.getElementById('treeCanvas');
 
       const MONO_FONT = '"JetBrains Mono", "Fira Code", "Cascadia Mono", Consolas, Menlo, "Courier New", monospace';
 
-      // 32 ký tự ASCII sắp xếp tăng dần mật độ thật sạch mắt (0..21: đổ khối mượt; 24..25: tia sáng * +)
-      const ASCII_RAMP = ' .,:;-~^=+*xXoO08#%&$@@#*+^/\\\\o*.';
-      // Thang ký tự độ sáng cho công cụ Raster-to-ASCII (Mặt Trăng, Ông già Noel, Tuần lộc)
+      // 32 ký tự ASCII sắp xếp tăng dần mật độ thật sạch mắt
+      const ASCII_RAMP = ' .,:;-~^=+*xXoO08#%&$@@#*+^/\\o*.';
       const RASTER_RAMP = ' .,:;-~=+*oO0Q8#@';
 
-      // Độ phân giải lưới ASCII mặc định
       const SUPER_SHARP_GRID = { cellDesktop: 6.0, cellMobile: 4.8, maxCols: 340 };
 
-      // 5 chế độ đèn LED 3D trên cây thông (mặc định Trắng ấm bokeh)
+      // 5 chế độ đèn LED 3D trên cây thông
       const LIGHT_MODES = [
         { name: 'Trắng ấm',  id: 0 },
         { name: 'Nhấp nháy', id: 1 },
@@ -446,6 +632,7 @@
         beatPulse: 0,
         musicPlaying: false,
         trackIdx: 0,
+        menuOpen: false,
         uiHidden: false,
         uiPadLerp: 1.0,
         lastTapMs: 0,
@@ -456,7 +643,6 @@
         return v < lo ? lo : (v > hi ? hi : v);
       }
 
-      // Bộ sinh số giả ngẫu nhiên cố định seed để hình khối cây thông luôn nhất quán đẹp mắt
       let seed = 20251225;
       function rng() {
         seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -468,12 +654,74 @@
       }
 
       // =========================================================================
-      // 2. BỘ TỔNG HỢP NHẠC GIÁNG SINH WEB AUDIO API (3 BÀI KINH ĐIỂN NGOẠI TUYẾN)
+      // 1. ĐẾM SỐ LƯỢNG NGƯỜI THAM GIA THẬT (REAL VISITOR COUNTER API)
+      // =========================================================================
+      async function initRealVisitorCounter() {
+        const countEl = document.getElementById('visitorCountText');
+        const detailEl = document.getElementById('visitorDetailLabel');
+        const fmt = new Intl.NumberFormat('vi-VN');
+
+        // Tạo định danh riêng theo tên miền khi deploy web thật
+        const rawHost = (window.location.hostname || 'cay-thong-noel-ascii-3d')
+          .toLowerCase()
+          .replace(/[^a-z0-9-]/g, '-');
+        const ns = rawHost.length >= 3 ? rawHost.slice(0, 48) : 'cay-thong-noel-ascii-3d';
+        const key = 'participants-2026';
+
+        // Mỗi phiên truy cập thật chỉ +1 một lần (F5 lại trang không cộng trùng)
+        const sessionFlag = 'xmas3d_counted_' + ns;
+        const alreadyCounted = sessionStorage.getItem(sessionFlag) === '1';
+        const action = alreadyCounted ? 'get' : 'hit';
+
+        const endpoints = [
+          `https://abacus.jasoncameron.dev/${action}/${ns}/${key}`,
+          `https://countapi.mileshilliard.com/api/v1/${action}/${ns}_${key}`,
+        ];
+
+        for (let i = 0; i < endpoints.length; i++) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch(endpoints[i], { signal: ctrl.signal, cache: 'no-store' });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+
+            const data = await res.json();
+            const val = Number(data && (data.value ?? data.count));
+            if (Number.isFinite(val) && val >= 0) {
+              if (!alreadyCounted) {
+                sessionStorage.setItem(sessionFlag, '1');
+              }
+              const formatted = fmt.format(val);
+              if (countEl) countEl.textContent = `${formatted} tham gia`;
+              if (detailEl) detailEl.textContent = `● ${formatted} lượt thật`;
+              return;
+            }
+          } catch (_) {
+            // Thử API dự phòng tiếp theo nếu mạng chặn hoặc timeout
+          }
+        }
+
+        // Dự phòng cục bộ nếu người dùng mở offline hoàn toàn
+        const localKey = 'xmas3d_offline_visits';
+        let localVal = parseInt(localStorage.getItem(localKey) || '0', 10);
+        if (!alreadyCounted) {
+          localVal += 1;
+          localStorage.setItem(localKey, String(localVal));
+          sessionStorage.setItem(sessionFlag, '1');
+        }
+        if (countEl) countEl.textContent = `${fmt.format(Math.max(1, localVal))} tham gia`;
+        if (detailEl) detailEl.textContent = '● Offline mode';
+      }
+
+      // =========================================================================
+      // 2. BỘ TỔNG HỢP NHẠC GIÁNG SINH WEB AUDIO API (10 BẢN NHẠC KINH ĐIỂN)
       // =========================================================================
       const NOTE_MIDI = {
-        C3: 48, D3: 50, E3: 52, F3: 53, G3: 55, A3: 57, B3: 59,
-        C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, Bb4: 70, B4: 71,
-        C5: 72, D5: 74, E5: 76, F5: 77, Fs5: 78, G5: 79, A5: 81, B5: 83, C6: 84,
+        C3: 48, Cs3: 49, D3: 50, Ds3: 51, E3: 52, F3: 53, Fs3: 54, G3: 55, Gs3: 56, A3: 57, Bb3: 58, B3: 59,
+        C4: 60, Cs4: 61, D4: 62, Ds4: 63, E4: 64, F4: 65, Fs4: 66, G4: 67, Gs4: 68, A4: 69, Bb4: 70, B4: 71,
+        C5: 72, Cs5: 73, D5: 74, Ds5: 75, E5: 76, F5: 77, Fs5: 78, G5: 79, Gs5: 80, A5: 81, Bb5: 82, B5: 83,
+        C6: 84, D6: 86,
       };
 
       function midiToFreq(m) {
@@ -482,9 +730,8 @@
 
       const CHRISTMAS_TRACKS = [
         {
-          shortName: 'Last Xmas',
+          shortName: 'Last Christmas',
           bpm: 108,
-          // [giai điệu, thời lượng phách, hợp âm trầm]
           notes: [
             ['E5', 1.5, ['C3','G3']], ['E5', 0.5, null], ['D5', 1.0, null], ['A4', 1.0, null],
             ['E5', 0.5, ['C3','G3']], ['E5', 0.5, null], ['F5', 0.5, null], ['D5', 1.5, null], ['R', 1.0, null],
@@ -519,7 +766,7 @@
           ],
         },
         {
-          shortName: 'We Wish You',
+          shortName: 'We Wish You a Merry Xmas',
           bpm: 138,
           notes: [
             ['G4', 1.0, ['C3','G3']],
@@ -539,6 +786,144 @@
             ['G5', 1.0, ['E3','B3']], ['G4', 1.0, null], ['G4', 0.5, null], ['G4', 0.5, null],
             ['A4', 1.0, ['F3','C4']], ['D5', 1.0, ['G3','D4']], ['B4', 1.0, null],
             ['C5', 3.0, ['C3','G3']],
+          ],
+        },
+        {
+          shortName: 'Silent Night (Đêm Thánh)',
+          bpm: 92,
+          notes: [
+            ['G4', 1.5, ['C3','G3']], ['A4', 0.5, null], ['G4', 1.0, null],
+            ['E4', 3.0, ['C3','G3']],
+            ['G4', 1.5, ['C3','G3']], ['A4', 0.5, null], ['G4', 1.0, null],
+            ['E4', 3.0, ['C3','G3']],
+            ['D5', 2.0, ['G3','D4']], ['D5', 1.0, null],
+            ['B4', 3.0, ['G3','D4']],
+            ['C5', 2.0, ['C3','G3']], ['C5', 1.0, null],
+            ['G4', 3.0, ['C3','G3']],
+            ['A4', 2.0, ['F3','C4']], ['A4', 1.0, null],
+            ['C5', 1.5, ['F3','C4']], ['B4', 0.5, null], ['A4', 1.0, null],
+            ['G4', 1.5, ['C3','G3']], ['A4', 0.5, null], ['G4', 1.0, null],
+            ['E4', 3.0, ['C3','G3']],
+            ['D5', 2.0, ['G3','D4']], ['D5', 1.0, null],
+            ['F5', 1.5, ['G3','D4']], ['D5', 0.5, null], ['B4', 1.0, null],
+            ['C5', 3.0, ['C3','G3']], ['E5', 3.0, ['C3','G3']],
+            ['C5', 1.5, ['C3','G3']], ['G4', 0.5, null], ['E4', 1.0, null],
+            ['G4', 1.5, ['G3','D4']], ['F4', 0.5, null], ['D4', 1.0, null],
+            ['C4', 4.0, ['C3','G3']], ['R', 1.0, null],
+          ],
+        },
+        {
+          shortName: 'Deck the Halls',
+          bpm: 136,
+          notes: [
+            ['G5', 1.5, ['C3','G3']], ['F5', 0.5, null], ['E5', 1.0, null], ['D5', 1.0, null],
+            ['C5', 1.0, ['C3','G3']], ['D5', 1.0, null], ['E5', 1.0, null], ['C5', 1.0, null],
+            ['D5', 0.5, ['G3','D4']], ['E5', 0.5, null], ['F5', 0.5, null], ['D5', 0.5, null], ['E5', 1.5, ['C3','G3']], ['D5', 0.5, null],
+            ['C5', 1.0, ['G3','D4']], ['B4', 1.0, null], ['C5', 2.0, ['C3','G3']],
+            ['G5', 1.5, ['C3','G3']], ['F5', 0.5, null], ['E5', 1.0, null], ['D5', 1.0, null],
+            ['C5', 1.0, ['C3','G3']], ['D5', 1.0, null], ['E5', 1.0, null], ['C5', 1.0, null],
+            ['D5', 0.5, ['G3','D4']], ['E5', 0.5, null], ['F5', 0.5, null], ['D5', 0.5, null], ['E5', 1.5, ['C3','G3']], ['D5', 0.5, null],
+            ['C5', 1.0, ['G3','D4']], ['B4', 1.0, null], ['C5', 2.0, ['C3','G3']],
+            ['D5', 1.5, ['G3','D4']], ['E5', 0.5, null], ['F5', 1.0, null], ['D5', 1.0, null],
+            ['E5', 1.5, ['C3','G3']], ['F5', 0.5, null], ['G5', 1.0, null], ['D5', 1.0, null],
+            ['E5', 0.5, ['A3','E4']], ['Fs5', 0.5, null], ['G5', 1.0, null], ['A5', 0.5, ['D3','A3']], ['B5', 0.5, null], ['C6', 1.0, null],
+            ['B5', 1.0, ['G3','D4']], ['A5', 1.0, null], ['G5', 2.0, ['G3','D4']],
+            ['G5', 1.5, ['C3','G3']], ['F5', 0.5, null], ['E5', 1.0, null], ['D5', 1.0, null],
+            ['C5', 1.0, ['F3','C4']], ['D5', 1.0, null], ['E5', 1.0, null], ['C5', 1.0, null],
+            ['A5', 0.5, ['F3','C4']], ['A5', 0.5, null], ['A5', 0.5, null], ['A5', 0.5, null], ['G5', 1.5, ['C3','G3']], ['F5', 0.5, null],
+            ['E5', 1.0, ['G3','D4']], ['D5', 1.0, null], ['C5', 2.0, ['C3','G3']], ['R', 1.0, null],
+          ],
+        },
+        {
+          shortName: 'Joy to the World',
+          bpm: 120,
+          notes: [
+            ['C6', 1.5, ['C3','G3']], ['B5', 0.75, null], ['A5', 0.25, null],
+            ['G5', 1.5, ['C3','G3']], ['F5', 0.5, null],
+            ['E5', 1.0, ['F3','C4']], ['D5', 1.0, ['G3','D4']],
+            ['C5', 1.5, ['C3','G3']], ['G5', 0.5, null],
+            ['A5', 1.5, ['F3','C4']], ['A5', 0.5, null],
+            ['B5', 1.5, ['G3','D4']], ['B5', 0.5, null],
+            ['C6', 2.0, ['C3','G3']],
+            ['C6', 0.5, ['C3','G3']], ['C6', 0.5, null], ['B5', 0.5, null], ['A5', 0.5, null],
+            ['G5', 0.75, ['C3','G3']], ['F5', 0.25, null], ['E5', 0.5, null], ['C6', 0.5, null],
+            ['C6', 0.5, ['F3','C4']], ['B5', 0.5, null], ['A5', 0.5, null], ['G5', 0.5, null],
+            ['G5', 0.75, ['C3','G3']], ['F5', 0.25, null], ['E5', 1.0, null],
+            ['E5', 0.5, ['C3','G3']], ['E5', 0.5, null], ['E5', 0.5, null], ['E5', 0.25, null], ['F5', 0.25, null],
+            ['G5', 1.5, ['C3','G3']], ['F5', 0.25, null], ['E5', 0.25, null],
+            ['D5', 0.5, ['G3','D4']], ['D5', 0.5, null], ['D5', 0.5, null], ['D5', 0.25, null], ['E5', 0.25, null],
+            ['F5', 1.5, ['G3','D4']], ['E5', 0.25, null], ['D5', 0.25, null],
+            ['C5', 0.5, ['C3','G3']], ['C6', 1.0, null], ['A5', 0.5, ['F3','C4']],
+            ['G5', 0.75, ['C3','G3']], ['F5', 0.25, null], ['E5', 0.5, null], ['F5', 0.5, null],
+            ['E5', 1.0, ['C3','G3']], ['D5', 1.0, ['G3','D4']],
+            ['C5', 2.5, ['C3','G3']], ['R', 0.5, null],
+          ],
+        },
+        {
+          shortName: 'O Christmas Tree',
+          bpm: 112,
+          notes: [
+            ['G4', 1.0, ['C3','G3']],
+            ['C5', 0.75, ['C3','G3']], ['C5', 0.25, null], ['C5', 1.0, null], ['D5', 1.0, null],
+            ['E5', 0.75, ['C3','G3']], ['E5', 0.25, null], ['E5', 1.5, null], ['E5', 0.5, null],
+            ['D5', 0.5, ['G3','D4']], ['E5', 0.5, null], ['F5', 1.0, null], ['B4', 1.0, null],
+            ['D5', 1.0, ['C3','G3']], ['C5', 1.0, null], ['G4', 1.0, null],
+            ['C5', 0.75, ['C3','G3']], ['C5', 0.25, null], ['C5', 1.0, null], ['D5', 1.0, null],
+            ['E5', 0.75, ['C3','G3']], ['E5', 0.25, null], ['E5', 1.5, null], ['E5', 0.5, null],
+            ['D5', 0.5, ['G3','D4']], ['E5', 0.5, null], ['F5', 1.0, null], ['B4', 1.0, null],
+            ['D5', 1.0, ['C3','G3']], ['C5', 1.0, null], ['G5', 1.0, null],
+            ['G5', 0.5, ['C3','G3']], ['E5', 0.5, null], ['A5', 1.5, ['F3','C4']], ['G5', 0.5, null],
+            ['G5', 0.5, ['F3','C4']], ['F5', 0.5, null], ['F5', 1.5, ['D3','A3']], ['F5', 0.5, null],
+            ['F5', 0.5, ['G3','D4']], ['D5', 0.5, null], ['G5', 1.5, ['G3','D4']], ['F5', 0.5, null],
+            ['F5', 0.5, ['C3','G3']], ['E5', 0.5, null], ['E5', 1.0, null], ['G4', 1.0, null],
+            ['C5', 0.75, ['C3','G3']], ['C5', 0.25, null], ['C5', 1.0, null], ['D5', 1.0, null],
+            ['E5', 0.75, ['C3','G3']], ['E5', 0.25, null], ['E5', 1.5, null], ['E5', 0.5, null],
+            ['D5', 0.5, ['G3','D4']], ['E5', 0.5, null], ['F5', 1.0, null], ['B4', 1.0, null],
+            ['D5', 1.0, ['C3','G3']], ['C5', 2.0, null],
+          ],
+        },
+        {
+          shortName: 'Feliz Navidad',
+          bpm: 140,
+          notes: [
+            ['G4', 1.0, ['C3','G3']], ['C5', 1.0, null], ['B4', 0.5, null], ['C5', 1.0, null], ['A4', 1.5, ['F3','C4']],
+            ['R', 1.0, null], ['A4', 0.5, null], ['D5', 1.0, ['G3','D4']], ['C5', 0.5, null], ['B4', 1.0, null], ['G4', 1.5, ['C3','G3']],
+            ['R', 1.5, null], ['G4', 0.5, null], ['C5', 1.0, ['C3','G3']], ['B4', 0.5, null], ['C5', 1.0, null], ['A4', 1.5, ['F3','C4']],
+            ['R', 1.0, null], ['A4', 0.5, null], ['D5', 1.0, ['G3','D4']], ['C5', 0.5, null], ['B4', 1.0, null], ['C5', 2.0, ['C3','G3']],
+            ['R', 1.0, null],
+            ['E5', 0.5, ['F3','C4']], ['E5', 0.5, null], ['E5', 0.5, null], ['E5', 0.5, null], ['D5', 0.5, null], ['C5', 1.0, null], ['A4', 1.5, null],
+            ['D5', 0.5, ['G3','D4']], ['D5', 0.5, null], ['D5', 0.5, null], ['D5', 0.5, null], ['C5', 0.5, null], ['B4', 1.0, null], ['G4', 1.5, null],
+            ['E5', 0.5, ['C3','G3']], ['E5', 0.5, null], ['E5', 0.5, null], ['E5', 0.5, null], ['D5', 0.5, null], ['C5', 1.0, null], ['A4', 1.5, ['F3','C4']],
+            ['A4', 0.5, ['G3','D4']], ['D5', 1.0, null], ['C5', 0.5, null], ['B4', 1.0, null], ['C5', 2.5, ['C3','G3']], ['R', 0.5, null],
+          ],
+        },
+        {
+          shortName: 'Carol of the Bells',
+          bpm: 146,
+          notes: [
+            ['B4', 1.0, ['E3','B3']], ['A4', 0.5, null], ['B4', 0.5, null], ['G4', 1.0, null],
+            ['B4', 1.0, ['E3','B3']], ['A4', 0.5, null], ['B4', 0.5, null], ['G4', 1.0, null],
+            ['B4', 1.0, ['D3','A3']], ['A4', 0.5, null], ['B4', 0.5, null], ['G4', 1.0, null],
+            ['B4', 1.0, ['C3','G3']], ['A4', 0.5, null], ['B4', 0.5, null], ['G4', 1.0, null],
+            ['E5', 1.0, ['E3','B3']], ['D5', 0.5, null], ['E5', 0.5, null], ['C5', 1.0, null],
+            ['E5', 1.0, ['E3','B3']], ['D5', 0.5, null], ['E5', 0.5, null], ['C5', 1.0, null],
+            ['G5', 1.0, ['A3','E4']], ['Fs5', 0.5, null], ['G5', 0.5, null], ['E5', 1.0, null],
+            ['B4', 1.0, ['B3','Fs3']], ['A4', 0.5, null], ['B4', 0.5, null], ['G4', 1.0, null],
+            ['E4', 0.5, ['E3','B3']], ['Fs4', 0.5, null], ['G4', 0.5, null], ['A4', 0.5, null], ['B4', 0.5, null], ['C5', 0.5, null],
+            ['D5', 1.0, ['B3','Fs3']], ['C5', 1.0, null], ['B4', 2.0, ['E3','B3']], ['R', 1.0, null],
+          ],
+        },
+        {
+          shortName: 'Santa Claus Is Coming',
+          bpm: 132,
+          notes: [
+            ['G4', 0.5, ['C3','G3']],
+            ['E4', 0.5, ['C3','G3']], ['F4', 0.5, null], ['G4', 1.0, null], ['G4', 1.0, null], ['G4', 0.5, null], ['A4', 0.5, null],
+            ['B4', 0.5, ['F3','C4']], ['C5', 0.5, null], ['C5', 2.0, null], ['E4', 0.5, null], ['F4', 0.5, null],
+            ['G4', 1.0, ['C3','G3']], ['G4', 1.0, null], ['G4', 0.5, null], ['A4', 0.5, null], ['G4', 0.5, null], ['F4', 0.5, null],
+            ['F4', 2.0, ['F3','C4']], ['E4', 1.0, ['C3','G3']], ['G4', 1.0, null],
+            ['C4', 1.0, ['C3','G3']], ['E4', 1.0, null], ['D4', 1.0, ['G3','D4']], ['F4', 0.5, null], ['B3', 0.5, null],
+            ['C4', 3.0, ['C3','G3']], ['R', 1.0, null],
           ],
         },
       ];
@@ -714,13 +1099,17 @@
           else this.start();
         },
 
-        nextTrack() {
-          state.trackIdx = (state.trackIdx + 1) % CHRISTMAS_TRACKS.length;
+        selectTrack(idx) {
+          state.trackIdx = ((idx % CHRISTMAS_TRACKS.length) + CHRISTMAS_TRACKS.length) % CHRISTMAS_TRACKS.length;
           this.stepIdx = 0;
           if (state.musicPlaying && this.ctx) {
             this.nextNoteTime = this.ctx.currentTime + 0.05;
           }
           updateControlUI();
+        },
+
+        nextTrack() {
+          this.selectTrack(state.trackIdx + 1);
         },
       };
 
@@ -728,16 +1117,16 @@
       // 3. NỀN GIÁNG SINH 100% MÃ ASCII TRUECOLOR (BANNER, TRĂNG, TUẦN LỘC, FX)
       // =========================================================================
       const ASCII_FONT_6 = {
-        'M': [' /\\\\   /\\\\ ', '|  \\\\ /  |', '| |\\\\ /| |', '| | V | |', '| |   | |', '|_|   |_|'],
+        'M': [' /\\   /\\ ', '|  \\ /  |', '| |\\ /| |', '| | V | |', '| |   | |', '|_|   |_|'],
         'E': [' ______ ', '|  ____|', '| |__   ', '|  __|  ', '| |____ ', '|______|'],
-        'R': [' _____  ', '|  __ \\\\ ', '| |__) |', '|  _  / ', '| | \\\\ \\\\ ', '|_|  \\\\_\\\\'],
-        'Y': ['__     __', '\\\\ \\\\   / /', ' \\\\ \\\\_/ / ', '  \\\\   /  ', '   | |   ', '   |_|   '],
-        'C': ['  _____ ', ' / ____|', '| |     ', '| |     ', '| |____ ', ' \\\\_____|'],
+        'R': [' _____  ', '|  __ \\ ', '| |__) |', '|  _  / ', '| | \\ \\ ', '|_|  \\_\\'],
+        'Y': ['__     __', '\\ \\   / /', ' \\ \\_/ / ', '  \\   /  ', '   | |   ', '   |_|   '],
+        'C': ['  _____ ', ' / ____|', '| |     ', '| |     ', '| |____ ', ' \\_____|'],
         'H': [' _    _ ', '| |  | |', '| |__| |', '|  __  |', '| |  | |', '|_|  |_|'],
         'I': [' _____ ', '|_   _|', '  | |  ', '  | |  ', ' _| |_ ', '|_____|'],
-        'S': ['  _____ ', ' / ____|', '| (___  ', ' \\\\___ \\\\ ', ' ____) |', '|_____/ '],
+        'S': ['  _____ ', ' / ____|', '| (___  ', ' \\___ \\ ', ' ____) |', '|_____/ '],
         'T': [' _______ ', '|__   __|', '   | |   ', '   | |   ', '   | |   ', '   |_|   '],
-        'A': ['   /\\\\   ', '  /  \\\\  ', ' / /\\\\ \\\\ ', '/ ____ \\\\', '/ /  \\\\ \\\\', '/_/  \\\\_\\\\'],
+        'A': ['   /\\   ', '  /  \\  ', ' / /\\ \\ ', '/ ____ \\', '/ /  \\ \\', '/_/  \\_\\'],
         ' ': ['   ', '   ', '   ', '   ', '   ', '   '],
       };
 
@@ -827,7 +1216,7 @@
               const absA = Math.abs(ang);
               if (absA < 0.36 || absA > Math.PI - 0.36) chOut = '|';
               else if (Math.abs(absA - Math.PI * 0.5) < 0.36) chOut = '-';
-              else if (ang > 0) chOut = '\\\\';
+              else if (ang > 0) chOut = '\\';
               else chOut = '/';
             } else {
               const rampIdx = clamp(Math.floor((lum * 0.65 + cov * 0.35) * (RASTER_RAMP.length - 1)), 1, RASTER_RAMP.length - 1);
@@ -905,7 +1294,6 @@
           const sleighX = 36;
           const baseY = 158;
 
-          // 1. Bao tải quà lớn & hộp quà buộc nơ phía sau xe
           ctx.fillStyle = '#a1622f';
           ctx.beginPath();
           ctx.ellipse(sleighX + 38, baseY - 56, 28, 32, -0.16, 0, Math.PI * 2);
@@ -930,7 +1318,6 @@
           ctx.fillStyle = '#fef08a';
           ctx.fillRect(sleighX + 33, baseY - 108, 3, 14);
 
-          // 2. Ông già Noel ngồi trên ghế lái
           const sx = sleighX + 94;
           const sy = baseY - 56;
           ctx.fillStyle = '#dc2626';
@@ -974,7 +1361,6 @@
           ctx.arc(sx + 42, sy - 24, 5.5, 0, Math.PI * 2);
           ctx.fill();
 
-          // 3. Thân cỗ xe trượt tuyết cổ điển uốn lượn + viền vàng kép
           ctx.fillStyle = '#991b1b';
           ctx.beginPath();
           ctx.moveTo(sleighX + 6, baseY - 64);
@@ -1013,7 +1399,6 @@
           ctx.quadraticCurveTo(sleighX + 182, baseY - 28, sleighX + 170, baseY - 22);
           ctx.stroke();
 
-          // 4. Dây cương đôi nối tới từng chú tuần lộc
           const firstDeerX = sleighX + 258;
           const deerSpacing = 148;
           ctx.strokeStyle = '#fde047';
@@ -1027,7 +1412,6 @@
           }
           ctx.stroke();
 
-          // 5. Đàn tuần lộc phi nước đại
           for (let d = 0; d < reindeerCount; d++) {
             const dx = firstDeerX + d * deerSpacing;
             const p = phase + d * 0.95;
@@ -1152,7 +1536,7 @@
 
         fx.stars = [];
         const starCount = clamp(Math.round((w * h) / 7200), 65, 190);
-        const starGlyphs = ['.', '.', ':', '+', '*', '\`'];
+        const starGlyphs = ['.', '.', ':', '+', '*', '`'];
         for (let i = 0; i < starCount; i++) {
           const tint = Math.random();
           let col = '#e2e8f0';
@@ -1280,7 +1664,7 @@
         const layout = getBannerLayout(w, h);
         const { isNarrow, blocks, charW, fontSize, lineH, topY, blockGap, blockH } = layout;
 
-        ctx.font = \`700 \${fontSize.toFixed(1)}px \${MONO_FONT}\`;
+        ctx.font = `700 ${fontSize.toFixed(1)}px ${MONO_FONT}`;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
 
@@ -1326,7 +1710,7 @@
         const cols = clamp(Math.floor(w / 18), 32, 92);
         const stepX = w / cols;
         const baseY = Math.max(startY, h * 0.16);
-        ctx.font = \`600 11px \${MONO_FONT}\`;
+        ctx.font = `600 11px ${MONO_FONT}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
@@ -1345,14 +1729,14 @@
             const r = Math.round(35 + mix * 120);
             const g = Math.round(215 - mix * 65);
             const b = Math.round(170 + mix * 75);
-            ctx.fillStyle = \`rgba(\${r},\${g},\${b},\${alpha.toFixed(3)})\`;
+            ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
             ctx.fillText(ch, i * stepX + stepX * 0.5, py);
           }
         }
       }
 
       function drawAsciiSprite(ctx, sprite, originX, originY, cellW, cellH, fontSize, glowTint) {
-        ctx.font = \`700 \${fontSize.toFixed(1)}px \${MONO_FONT}\`;
+        ctx.font = `700 ${fontSize.toFixed(1)}px ${MONO_FONT}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const cells = sprite.cells;
@@ -1360,7 +1744,7 @@
           const c = cells[i];
           const px = originX + c.gx * cellW;
           const py = originY + c.gy * cellH;
-          ctx.fillStyle = \`rgb(\${c.r},\${c.g},\${c.b})\`;
+          ctx.fillStyle = `rgb(${c.r},${c.g},${c.b})`;
           ctx.fillText(c.ch, px, py);
           if (glowTint && c.r > 235 && c.g < 90 && c.b < 90) {
             ctx.fillStyle = 'rgba(255, 80, 80, 0.92)';
@@ -1398,12 +1782,12 @@
           const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
           ctx.globalAlpha = tw * 0.82;
           ctx.fillStyle = s.col;
-          ctx.font = \`600 \${s.size.toFixed(0)}px \${MONO_FONT}\`;
+          ctx.font = `600 ${s.size.toFixed(0)}px ${MONO_FONT}`;
           ctx.fillText(s.ch, s.x, s.y);
         }
         ctx.globalAlpha = 1.0;
 
-        ctx.font = \`600 9px \${MONO_FONT}\`;
+        ctx.font = `600 9px ${MONO_FONT}`;
         fx.constellations.forEach((con) => {
           for (let i = 0; i < con.pts.length - 1; i++) {
             const x1 = con.pts[i][0] * w;
@@ -1450,7 +1834,7 @@
             ch: Math.random() < 0.4 ? '*' : (Math.random() < 0.5 ? '+' : '.'),
           });
         }
-        ctx.font = \`700 11px \${MONO_FONT}\`;
+        ctx.font = `700 11px ${MONO_FONT}`;
         for (let i = fx.stardust.length - 1; i >= 0; i--) {
           const p = fx.stardust[i];
           p.x += p.vx * dt;
@@ -1460,7 +1844,7 @@
             fx.stardust.splice(i, 1);
             continue;
           }
-          ctx.fillStyle = \`rgba(253, 224, 71, \${(p.life * 0.85).toFixed(3)})\`;
+          ctx.fillStyle = `rgba(253, 224, 71, ${(p.life * 0.85).toFixed(3)})`;
           ctx.fillText(p.ch, p.x, p.y);
         }
 
@@ -1469,7 +1853,7 @@
           spawnMeteor();
           fx.nextMeteorAt = 3.2 + Math.random() * 4.5;
         }
-        ctx.font = \`700 12px \${MONO_FONT}\`;
+        ctx.font = `700 12px ${MONO_FONT}`;
         for (let i = fx.meteors.length - 1; i >= 0; i--) {
           const m = fx.meteors[i];
           m.x += m.vx * dt;
@@ -1485,8 +1869,8 @@
             const ty = m.y - m.vy * k * 0.018;
             const a = m.life * (1 - k / trail.length);
             ctx.fillStyle = k === 0
-              ? \`rgba(255,255,255,\${a.toFixed(3)})\`
-              : \`rgba(186,230,253,\${(a * 0.8).toFixed(3)})\`;
+              ? `rgba(255,255,255,${a.toFixed(3)})`
+              : `rgba(186,230,253,${(a * 0.8).toFixed(3)})`;
             ctx.fillText(trail[k], tx, ty);
           }
         }
@@ -1496,7 +1880,7 @@
           spawnFirework();
           fx.nextFireworkAt = 1.6 + Math.random() * 2.1;
         }
-        ctx.font = \`700 11.5px \${MONO_FONT}\`;
+        ctx.font = `700 11.5px ${MONO_FONT}`;
         for (let f = fx.fireworks.length - 1; f >= 0; f--) {
           const fw = fx.fireworks[f];
           let alive = 0;
@@ -1518,13 +1902,13 @@
             }
             alive++;
             const ch = p.life > 0.62 ? '*' : (p.life > 0.34 ? '+' : '.');
-            ctx.fillStyle = \`rgba(\${p.r},\${p.g},\${p.b},\${clamp(p.life * 1.15, 0, 1).toFixed(3)})\`;
+            ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${clamp(p.life * 1.15, 0, 1).toFixed(3)})`;
             ctx.fillText(ch, p.x, p.y);
           }
           if (alive === 0) fx.fireworks.splice(f, 1);
         }
 
-        ctx.font = \`700 11px \${MONO_FONT}\`;
+        ctx.font = `700 11px ${MONO_FONT}`;
         for (let i = 0; i < fx.swirlSparks.length; i++) {
           const sp = fx.swirlSparks[i];
           sp.y -= sp.vy * dt;
@@ -1537,7 +1921,7 @@
         }
         ctx.globalAlpha = 1.0;
 
-        ctx.font = \`700 16px \${MONO_FONT}\`;
+        ctx.font = `700 16px ${MONO_FONT}`;
         for (let i = fx.musicNotes.length - 1; i >= 0; i--) {
           const n = fx.musicNotes[i];
           n.x += (n.vx + Math.sin(t * 3 + n.phase) * 14) * dt;
@@ -1565,8 +1949,8 @@
           if (sn.x < -14) sn.x = w + 14;
           if (sn.x > w + 14) sn.x = -14;
 
-          ctx.fillStyle = \`rgba(226, 240, 255, \${sn.alpha})\`;
-          ctx.font = \`600 \${sn.size}px \${MONO_FONT}\`;
+          ctx.fillStyle = `rgba(226, 240, 255, ${sn.alpha})`;
+          ctx.font = `600 ${sn.size}px ${MONO_FONT}`;
           ctx.fillText(sn.ch, sn.x, sn.y);
         }
 
@@ -2200,7 +2584,7 @@
         c.strokeStyle = '#ffffff';
         c.lineWidth = 1.4;
         c.lineJoin = 'round';
-        c.font = \`700 46px \${MONO_FONT}\`;
+        c.font = `700 46px ${MONO_FONT}`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
 
@@ -2312,7 +2696,7 @@
             '  vVis = t;',
             '  gl_Position = uProj * uView * vec4(p, 1.0);',
             '}',
-          ].join('\\n');
+          ].join('\n');
 
           const sceneFS = [
             '#ifdef GL_FRAGMENT_PRECISION_HIGH',
@@ -2412,7 +2796,7 @@
             '  }',
             '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 0.50 + emissive * 0.50);',
             '}',
-          ].join('\\n');
+          ].join('\n');
 
           const asciiVS = [
             'attribute vec2 aQuad;',
@@ -2421,7 +2805,7 @@
             '  vUv = aQuad * 0.5 + 0.5;',
             '  gl_Position = vec4(aQuad, 0.0, 1.0);',
             '}',
-          ].join('\\n');
+          ].join('\n');
 
           const asciiFS = [
             '#ifdef GL_FRAGMENT_PRECISION_HIGH',
@@ -2516,7 +2900,7 @@
             '  vec3 finalRgb = min(satRgb * mask * (1.02 + maxEm * 0.22), vec3(coverAlpha));',
             '  gl_FragColor = vec4(finalRgb, coverAlpha);',
             '}',
-          ].join('\\n');
+          ].join('\n');
 
           this.sceneProg = createProgram(gl, sceneVS, sceneFS);
           this.asciiProg = createProgram(gl, asciiVS, asciiFS);
@@ -2598,12 +2982,13 @@
           const isMobile = state.width < 720;
 
           const banner = getBannerLayout(state.width, state.height);
-          const topPadPx = banner.bottomY + (isMobile ? 16 : 22);
-          const dockPadPx = state.width < 780 ? 108 : 80;
-          const bottomPadPx = 26 + (dockPadPx - 26) * state.uiPadLerp;
+          const topPadPx = banner.bottomY + (isMobile ? 14 : 20);
+          // Thanh nav đã thu gọn thành 1 pill duy nhất nên cây thông có nhiều không gian hơn trên điện thoại
+          const dockPadPx = state.width < 780 ? 58 : 64;
+          const bottomPadPx = 22 + (dockPadPx - 22) * state.uiPadLerp;
           const ndcTop = 1.0 - (2.0 * topPadPx) / Math.max(1, state.height);
           const ndcBot = -1.0 + (2.0 * bottomPadPx) / Math.max(1, state.height);
-          const availNdcH = clamp(ndcTop - ndcBot, 0.42, 1.82);
+          const availNdcH = clamp(ndcTop - ndcBot, 0.42, 1.84);
           const centerNdcY = (ndcTop + ndcBot) * 0.5;
 
           const fovRad = 40 * (Math.PI / 180);
@@ -2732,7 +3117,7 @@
           const cx = state.width * 0.5;
           const cy = state.height * 0.53;
           const cos = Math.cos(state.yaw), sin = Math.sin(state.yaw);
-          ctx.font = \`700 11px \${MONO_FONT}\`;
+          ctx.font = `700 11px ${MONO_FONT}`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           for (let i = 0; i < this.pts.length; i++) {
@@ -2747,7 +3132,14 @@
         },
       };
 
+      // =========================================================================
+      // 5. ĐIỀU KHIỂN NAV THẢ & TƯƠNG TÁC NGƯỜI DÙNG
+      // =========================================================================
       const ui = {
+        navDropdown: document.getElementById('navDropdown'),
+        btnToggleMenu: document.getElementById('btnToggleMenu'),
+        btnQuickMusic: document.getElementById('btnQuickMusic'),
+        quickMusicLabel: document.getElementById('quickMusicLabel'),
         btnReplay: document.getElementById('btnReplay'),
         btnPause: document.getElementById('btnPause'),
         pauseIcon: document.getElementById('pauseIcon'),
@@ -2758,8 +3150,9 @@
         bgFxLabel: document.getElementById('bgFxLabel'),
         btnMusic: document.getElementById('btnMusic'),
         musicLabel: document.getElementById('musicLabel'),
+        trackSelect: document.getElementById('trackSelect'),
+        trackCounterLabel: document.getElementById('trackCounterLabel'),
         btnTrack: document.getElementById('btnTrack'),
-        trackLabel: document.getElementById('trackLabel'),
         btnZoomOut: document.getElementById('btnZoomOut'),
         btnZoomIn: document.getElementById('btnZoomIn'),
         btnReset: document.getElementById('btnReset'),
@@ -2769,6 +3162,25 @@
         btnShowUi: document.getElementById('btnShowUi'),
         fsToast: document.getElementById('fsToast'),
       };
+
+      // Đổ danh sách 10 bài nhạc vào menu thả
+      CHRISTMAS_TRACKS.forEach((tr, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `${i + 1}. ${tr.shortName}`;
+        ui.trackSelect.appendChild(opt);
+      });
+
+      function setMenuOpen(open) {
+        state.menuOpen = open;
+        ui.navDropdown.classList.toggle('open', open);
+        ui.navDropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
+        ui.btnToggleMenu.classList.toggle('menu-open', open);
+        ui.btnToggleMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          ui.musicBanner.classList.add('hidden');
+        }
+      }
 
       let fsToastTimer = null;
       function showFsToast(text) {
@@ -2793,7 +3205,7 @@
             const p = fn.call(el);
             if (p && typeof p.catch === 'function') p.catch(() => {});
           }
-        } catch (e) {}
+        } catch (_) {}
       }
 
       function exitNativeFullscreen() {
@@ -2803,10 +3215,11 @@
             const p = fn.call(document);
             if (p && typeof p.catch === 'function') p.catch(() => {});
           }
-        } catch (e) {}
+        } catch (_) {}
       }
 
       function setUiHidden(hidden, withFullscreen) {
+        if (hidden) setMenuOpen(false);
         state.uiHidden = hidden;
         document.body.classList.toggle('ui-hidden', hidden);
         if (hidden) {
@@ -2823,18 +3236,23 @@
         ui.pauseLabel.textContent = state.paused ? 'Tiếp tục' : 'Tạm dừng';
 
         const lMode = LIGHT_MODES[state.lightModeIdx];
-        ui.lightLabel.textContent = \`✦ Đèn: \${lMode.name}\`;
+        ui.lightLabel.textContent = `✦ Đèn: ${lMode.name}`;
         ui.btnLight.classList.toggle('active-gold', lMode.id < 4);
 
-        ui.bgFxLabel.textContent = \`FX Nền: \${state.bgFx ? 'Bật' : 'Tắt'}\`;
+        ui.bgFxLabel.textContent = `FX Nền: ${state.bgFx ? 'Bật' : 'Tắt'}`;
         ui.btnBgFx.classList.toggle('active-pink', state.bgFx);
 
-        ui.musicLabel.textContent = state.musicPlaying ? '♫ Đang phát' : '♪ Nhạc';
+        ui.musicLabel.textContent = state.musicPlaying ? '⏸ Tắt' : '♪ Bật';
         ui.btnMusic.classList.toggle('active-green', state.musicPlaying);
-        ui.trackLabel.textContent = \`♪ \${CHRISTMAS_TRACKS[state.trackIdx].shortName}\`;
+
+        ui.quickMusicLabel.textContent = state.musicPlaying ? '♫ Đang phát' : '♪ Nhạc';
+        ui.btnQuickMusic.classList.toggle('active-green', state.musicPlaying);
+
+        ui.trackSelect.value = String(state.trackIdx);
+        ui.trackCounterLabel.textContent = `${state.trackIdx + 1} / ${CHRISTMAS_TRACKS.length}`;
         if (state.musicPlaying) ui.musicBanner.classList.add('hidden');
 
-        ui.zoomLabel.textContent = \`\${Math.round(state.zoom * 100)}%\`;
+        ui.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
       }
 
       function handleResize() {
@@ -2851,12 +3269,27 @@
         if (glRenderer.ok) glRenderer.resizeFBO();
       }
 
+      ui.btnToggleMenu.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(!state.menuOpen);
+      });
+
+      ui.navDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      ui.btnQuickMusic.addEventListener('click', (e) => {
+        e.stopPropagation();
+        musicEngine.toggle();
+      });
+
       ui.btnReplay.addEventListener('click', () => {
         state.buildTime = 0;
         if (state.paused) {
           state.paused = false;
           updateControlUI();
         }
+        setMenuOpen(false);
       });
 
       ui.btnPause.addEventListener('click', () => {
@@ -2876,6 +3309,13 @@
 
       ui.btnMusic.addEventListener('click', () => musicEngine.toggle());
       ui.musicBanner.addEventListener('click', () => musicEngine.start());
+
+      ui.trackSelect.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.value, 10) || 0;
+        musicEngine.selectTrack(idx);
+        if (!state.musicPlaying) musicEngine.start();
+      });
+
       ui.btnTrack.addEventListener('click', () => {
         musicEngine.nextTrack();
         if (!state.musicPlaying) musicEngine.start();
@@ -2916,8 +3356,9 @@
       document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
 
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && state.uiHidden) {
-          setUiHidden(false, true);
+        if (e.key === 'Escape') {
+          if (state.menuOpen) setMenuOpen(false);
+          else if (state.uiHidden) setUiHidden(false, true);
         } else if (e.key === 'h' || e.key === 'H') {
           setUiHidden(!state.uiHidden, false);
         } else if (e.key === 'f' || e.key === 'F') {
@@ -2930,6 +3371,7 @@
       });
 
       treeCanvas.addEventListener('mousedown', (e) => {
+        if (state.menuOpen) setMenuOpen(false);
         state.dragging = true;
         state.lastX = e.clientX;
         state.lastY = e.clientY;
@@ -2957,6 +3399,7 @@
       }, { passive: false });
 
       treeCanvas.addEventListener('touchstart', (e) => {
+        if (state.menuOpen) setMenuOpen(false);
         if (e.touches.length === 1) {
           state.dragging = true;
           state.touchMoved = false;
@@ -3043,6 +3486,7 @@
             fallback2D.init();
           }
           updateControlUI();
+          initRealVisitorCounter();
           requestAnimationFrame(animate);
         } catch (err) {
           console.error('Lỗi khởi động cảnh Giáng Sinh:', err);
@@ -3054,20 +3498,6 @@
       } else {
         window.addEventListener('load', boot, { once: true });
       }
-        `;
-        const key = 'XMAS_3D_2026_SECURE';
-        const utf8 = new TextEncoder().encode(src);
-        let bin = '';
-        for (let i = 0; i < utf8.length; i++) {
-          bin += String.fromCharCode(utf8[i] ^ key.charCodeAt(i % key.length));
-        }
-        return { d: btoa(bin), k: key };
-      })();
-
-      // Thực thi mã đã giải mã và xóa tham chiếu payload khỏi bộ nhớ
-      const _run = new Function(_0x9f2a(_0xPayload.d, _0xPayload.k));
-      _0xPayload.d = '';
-      _run();
     })();
   </script>
 </body>
